@@ -166,7 +166,7 @@ main { padding: 8rem 9% 4rem; }
 }
 .stage-menu {
   width: 64%;
-  max-width: 409px;
+  max-width: 386px;
   margin: 0.25rem 4% 2.2rem auto;
 }
 
@@ -193,8 +193,9 @@ main { padding: 8rem 9% 4rem; }
 .feature h2 { font-size: 1.7rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 0.8rem; }
 .feature p { color: var(--cream-muted); font-size: var(--text-base); }
 .feature-media { display: grid; gap: 0.9rem; justify-items: center; }
-.menubar-shot { width: 100%; max-width: 400px; border-radius: 10px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12); }
-.window-shot { max-width: 500px; width: 100%; }
+.menubar-shot { width: 100%; max-width: 400px; border-radius: 10px; }
+/* Shown at their natural (Retina) size so they stay sharp; shrink to fit on narrow screens. */
+.window-shot { width: auto; max-width: 100%; height: auto; }
 
 .legend { display: flex; gap: 1.4rem; margin-top: 1.2rem; flex-wrap: wrap; font-size: var(--text-sm); color: var(--cream-muted); }
 .legend span { display: inline-flex; align-items: center; gap: 0.45rem; }
