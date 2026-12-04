@@ -1232,6 +1232,15 @@
     [data-theme="blue"] .project-detail { border-top-color: rgba(155,140,196,0.15); }
     [data-theme="blue"] .talk-divider { border-top-color: rgba(155,140,196,0.15); }
     [data-theme="blue"] .leaflet-tooltip.map-tip { background: var(--navy-card); box-shadow: 0 2px 8px rgba(0,0,0,0.4); }
+    /* The full menu needs ~1100px; below that, collapse it into the menu button instead of wrapping. */
+    .nav-links a, .nav-logo { white-space: nowrap; }
+    @media (max-width: 1140px) {
+      nav { padding: 1rem 5%; }
+      .nav-links { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: rgba(250,247,242,0.97); padding: 1.5rem 5%; gap: 1.25rem; border-bottom: 1px solid rgba(77,124,15,0.12); }
+      .nav-links.open { display: flex; }
+      .nav-toggle { display: block; }
+      [data-theme="blue"] .nav-links { background: rgba(13,27,42,0.97); border-bottom-color: rgba(232,168,56,0.1); }
+    }
     @media (max-width: 700px) {
       [data-theme="blue"] .nav-links { background: rgba(13,27,42,0.97); border-bottom-color: rgba(232,168,56,0.1); }
       [data-theme="blue"] .stat-item { border-bottom-color: rgba(232,168,56,0.09); }
@@ -1250,6 +1259,7 @@
     <li><a href="#experience">Experience</a></li>
     <li><a href="#beyond">Beyond Work</a></li>
     <li><a href="#exploring">What I'm Exploring</a></li>
+    <li><a href="/soundburst/">Soundburst</a></li>
     <li><a href="#contact" class="nav-cta">Let's Connect</a></li>
   </ul>
   <button id="theme-toggle" aria-label="Switch theme" title="Switch to navy theme">
@@ -1506,13 +1516,13 @@
     <div class="beyond-card project-card fade-up" onclick="toggleProject(this)">
       <div class="project-year-badge">2026</div>
       <div class="project-header">
-        <img src="img/soundburst-icon.png" class="project-app-icon" alt="Soundburst icon">
+        <img src="soundburst/img/icon.png" class="project-app-icon" alt="Soundburst icon">
         <div>
           <div class="project-name">Soundburst</div>
           <div class="project-platform">macOS · Swift</div>
         </div>
       </div>
-      <div class="beyond-text">A menu bar app that monitors your mic volume in real time: a glanceable green / orange / red icon keeps your voice comfortable on back-to-back calls. No recording, no data leaves the device.</div>
+      <div class="beyond-text">A menu bar app that shows how loud you're speaking: a glanceable green / orange / red dot, calibrated to your own voice, keeps it comfortable on back-to-back calls. No recording, no data leaves the device.</div>
       <div class="project-toggle-hint">
         <i class="fa-solid fa-chevron-down"></i>
         <span>Goal / Approach / Outcome</span>
@@ -1524,15 +1534,19 @@
         </div>
         <div class="pd-row">
           <span class="pd-label">Approach</span>
-          <span class="pd-val">SwiftUI + AppDelegate menu-bar-only app. AVAudioEngine measures mic RMS in real time; momentum + peak hysteresis prevents the icon flickering during brief pauses.</span>
+          <span class="pd-val">Swift menu-bar-only app. AVAudioEngine reads the mic, a noise-floor tracker removes steady background noise, and a per-mic calibration sets orange and red relative to your normal voice. VU-style timing and a 2 s hold keep the dot steady through pauses. Core Audio handles mic selection and flags when speakers are playing, so that time is counted separately.</span>
         </div>
         <div class="pd-row">
           <span class="pd-label">Outcome</span>
-          <span class="pd-val">Lightweight macOS utility living entirely in the menu bar. Privacy-first: no recording, no data sent anywhere.</span>
+          <span class="pd-val">App Store-ready menu bar utility with a daily green / orange / red report, under 2% CPU at idle, and no internet access. Mac App Store release coming in December 2026.</span>
         </div>
         <div class="pd-row">
-          <span class="pd-label">Repo</span>
-          <a href="https://github.com/KashyapAndy/Soundburst/tree/main" target="_blank" rel="noopener" class="pd-link" onclick="event.stopPropagation()">GitHub →</a>
+          <span class="pd-label">Links</span>
+          <span class="pd-val">
+            <a href="/soundburst/" class="pd-link" onclick="event.stopPropagation()">Website →</a>
+            &nbsp;
+            <a href="https://github.com/KashyapAndy/Soundburst/tree/main" target="_blank" rel="noopener" class="pd-link" onclick="event.stopPropagation()">GitHub →</a>
+          </span>
         </div>
       </div>
     </div>
@@ -1706,6 +1720,14 @@
   </div>
 
   <div class="log-list">
+
+    <div class="log-entry fade-up">
+      <div class="log-month">Nov 2026</div>
+      <ul class="log-bullets">
+        <li>Took Soundburst to Mac App Store readiness with Claude Code: per-mic voice calibration, background noise removal, a daily report, and a <a href="/soundburst/">product page</a> on this site</li>
+        <li>Ran a full code review and CPU profile on it, cutting idle CPU use by about 75%</li>
+      </ul>
+    </div>
 
     <div class="log-entry fade-up">
       <div class="log-month">Jul 2026</div>
@@ -1977,8 +1999,12 @@
 
   themeToggleBtn.addEventListener('click', () => {
     const current = document.documentElement.getAttribute('data-theme') || 'olive';
-    applyTheme(current === 'blue' ? 'olive' : 'blue');
+    const next = current === 'blue' ? 'olive' : 'blue';
+    applyTheme(next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
   });
+  // Remember the theme across pages (e.g. /soundburst/)
+  try { if (localStorage.getItem('theme') === 'blue') applyTheme('blue'); } catch (e) {}
 
   // ── Travel map ────────────────────────────────────────────────
   const travelMap = L.map('travel-map', {

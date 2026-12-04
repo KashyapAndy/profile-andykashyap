@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Soundburst: a gentle nudge when you get loud</title>
+  <meta name="description" content="Soundburst is a Mac menu bar app that shows how loud you're speaking, calibrated to your own voice. It never records or uploads audio.">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="apple-touch-icon" href="img/icon.png">
+  <meta property="og:title" content="Soundburst">
+  <meta property="og:description" content="A gentle nudge when you get loud. A Mac menu bar app that never records or uploads audio.">
+  <meta property="og:image" content="https://anirudhkashyap.io/soundburst/img/icon.png">
+
+  <script>
+    try { if (localStorage.getItem('theme') === 'blue') document.documentElement.setAttribute('data-theme', 'blue'); } catch (e) {}
+  </script>
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,600,700,800,900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="soundburst.css">
+</head>
+<body>
+
+<nav>
+  <a href="/" class="nav-logo">ANIRUDH KASHYAP</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="/#about">About</a></li>
+    <li><a href="/#experience">Experience</a></li>
+    <li><a href="/#beyond">Beyond Work</a></li>
+    <li><a href="/#exploring">What I'm Exploring</a></li>
+    <li><a href="/soundburst/" class="active">Soundburst</a></li>
+    <li><a href="/#contact" class="nav-cta">Let's Connect</a></li>
+  </ul>
+  <button id="theme-toggle" aria-label="Switch theme" title="Switch to navy theme">
+    <i class="fa-solid fa-circle-half-stroke"></i>
+  </button>
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+    <i class="fa fa-bars"></i>
+  </button>
+</nav>
+
+<main>
+  <div class="wrap">
+
+    <section class="hero">
+      <img src="img/icon.png" class="hero-icon" alt="Soundburst app icon" width="140" height="140">
+      <h1>Soundburst</h1>
+      <p class="hero-tagline">A gentle nudge in your menu bar when you get loud.</p>
+      <span class="store-badge">Coming soon to the Mac App Store</span>
+      <p class="facts">macOS 14 or later | No data collected | Made for long days of calls</p>
+      <div class="hero-stage">
+        <div class="stage-bar">
+          <img src="img/menubar-green.png" class="stage-menubar" alt="" width="200" height="34">
+        </div>
+        <img src="img/menu.png" class="stage-menu" alt="The Soundburst menu open from the macOS menu bar" width="409" height="331">
+      </div>
+    </section>
+
+    <div class="features">
+
+      <section class="feature">
+        <div class="feature-text">
+          <h2>Green, orange, red</h2>
+          <p>A small dot in your menu bar shows how loud you're speaking. It stays green while you're comfortable, turns orange when you get louder, and red when you're too loud. Short pauses don't make it flicker, and it steps back down through orange when you ease off.</p>
+          <div class="legend">
+            <span><i class="dot green"></i>Comfortable</span>
+            <span><i class="dot orange"></i>Getting loud</span>
+            <span><i class="dot red"></i>Too loud</span>
+          </div>
+        </div>
+        <div class="feature-media">
+          <img src="img/menubar-green.png" class="menubar-shot" alt="Menu bar with a green Soundburst dot" width="400" height="68">
+          <img src="img/menubar-orange.png" class="menubar-shot" alt="Menu bar with an orange Soundburst dot" width="400" height="68">
+        </div>
+      </section>
+
+      <section class="feature">
+        <div class="feature-text">
+          <h2>Calibrated to your voice</h2>
+          <p>Read a short passage once and Soundburst learns what your normal speaking voice sounds like on your microphone. Orange and red are set relative to your own voice, not a one-size-fits-all number, and each microphone keeps its own calibration. Steady background noise like fans or air conditioning is filtered out.</p>
+        </div>
+        <div class="feature-media">
+          <img src="img/calibration.png" class="window-shot" alt="The Soundburst calibration window with a passage to read aloud" width="532" height="405">
+        </div>
+      </section>
+
+      <section class="feature">
+        <div class="feature-text">
+          <h2>Today's Report</h2>
+          <p>See how much of your talking time today was comfortable, loud or too loud, with a one-line summary of your day. Time when audio was playing through your speakers is counted separately, so a loud video doesn't count as you. Totals reset at midnight and never leave your Mac.</p>
+        </div>
+        <div class="feature-media">
+          <img src="img/report.png" class="window-shot" alt="The Today's Report window" width="492" height="301">
+        </div>
+      </section>
+
+    </div>
+
+    <section class="block narrow">
+      <h2>Private by design</h2>
+      <div class="privacy-card">
+        <ul>
+          <li>Soundburst only measures how loud your microphone is. It never records, saves or uploads audio.</li>
+          <li>It doesn't have permission to connect to the internet. No accounts, no analytics.</li>
+          <li>Your calibration and daily totals are stored on your Mac and nowhere else.</li>
+        </ul>
+        <a href="privacy.html">Read the privacy policy</a>
+      </div>
+    </section>
+
+    <section class="block narrow">
+      <h2>Questions</h2>
+      <div class="faq">
+        <div>
+          <h3>The dot is orange or red when I'm speaking normally.</h3>
+          <p>Open the menu and choose Calibrate, then read the passage at your usual volume. Calibrate again whenever you switch microphones.</p>
+        </div>
+        <div>
+          <h3>It reacts when I'm not talking.</h3>
+          <p>Steady background noise is removed within a few seconds. Sound from your speakers, like a call or a video, and people talking nearby can't be told apart from your voice. Headphones or a headset microphone give the most accurate readings, and the menu shows a note while audio is playing through your speakers.</p>
+        </div>
+        <div>
+          <h3>The dot is gray.</h3>
+          <p>Soundburst isn't measuring, and the menu says why. Usually microphone access is turned off in System Settings, under Privacy &amp; Security, or no microphone is connected.</p>
+        </div>
+        <div>
+          <h3>Can I use a different microphone?</h3>
+          <p>Yes. Open the menu, choose Microphone and pick one. Each microphone keeps its own calibration.</p>
+        </div>
+        <div>
+          <h3>Need help or found a bug?</h3>
+          <p>Open an issue on <a href="https://github.com/KashyapAndy/Soundburst/issues">GitHub</a>.</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <p>© 2026 Anirudh Kashyap |
+    <a href="privacy.html">Soundburst Privacy</a> |
+    <a href="https://github.com/KashyapAndy/Soundburst">GitHub</a> |
+    <a href="https://www.linkedin.com/in/kashyapandy/">LinkedIn</a>
+  </p>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>
