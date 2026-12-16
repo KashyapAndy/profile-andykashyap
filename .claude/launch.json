@@ -3,7 +3,7 @@
   "configurations": [
     {
       "name": "portfolio-static",
-      "runtimeExecutable": "C:\\Program Files\\nodejs\\npx.cmd",
+      "runtimeExecutable": "npx",
       "runtimeArgs": ["serve", ".", "-p", "3000", "--no-clipboard"],
       "port": 3000
     },

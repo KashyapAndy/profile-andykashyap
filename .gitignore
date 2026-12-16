@@ -1,6 +1,8 @@
 node_modules
-<<<<<<< HEAD
 .sass-cache
-=======
 bower_components
->>>>>>> master
+
+# Locally installed agent skills
+.agents/
+.claude/skills/
+skills-lock.json

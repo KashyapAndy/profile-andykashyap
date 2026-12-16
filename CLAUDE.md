@@ -1,6 +1,6 @@
 # profile-andykashyap
 
-Single-file portfolio. All CSS + HTML + JS in `index.html`. No build step.
+Portfolio site, live at anirudhkashyap.io. The main page is one file: all CSS + HTML + JS in `index.html`. No build step.
 
 ## Stack
 - Vanilla HTML/CSS/JS
@@ -10,31 +10,29 @@ Single-file portfolio. All CSS + HTML + JS in `index.html`. No build step.
 - Hosting: GitHub Pages
 
 ## Key files
-- `index.html` — entire site
+- `index.html` — main page
+- `soundburst/` — Soundburst product page and privacy policy
+- `CNAME` — custom domain; do not remove
 - `AnirudhKashyap_Resume.pdf` — linked as Download CV
 - `img/` — profile photo, project screenshots, talk photos
-- `.agents/skills/` — taste-skill, impeccable, and other design skills
+- `.agents/skills/`, `.claude/skills/` — design skills installed per device, not in git
 
 ## Branches
-- `master` — live/production
+- `main` — live/production
 - `typography-refresh` — DM Mono variant (archived, not merged)
-- `typography-satoshi` — merged into master
+- `typography-satoshi` — merged into main
 
-## CSS tokens (top of `<style>`)
-```
---font-display / --font-body / --font-mono: all 'Satoshi'
---text-xs: 0.72rem  --text-sm: 0.85rem  --text-base: 1rem
---text-md: 1.1rem   --text-lg: 1.3rem
-```
+## Design
+Follow the shared `kashyap-design` skill (source: `dev-setup/skills/kashyap-design/`) for colors, type,
+motion and writing rules. This site's CSS uses older token names (`--navy` is the cream background,
+`--gold` is the olive accent); the skill maps them. Keep the old names here.
 
-## Design rules (taste-skill Section 9 — all applied)
-- No em-dashes or en-dashes in visible content. Use : , . or -
-- Max 3 section eyebrows (kept: My Journey, Career Timeline, AI Learning Log)
-- Middle-dots: commas in prose, / in toggle hints, | in footer
+Only on this site:
+- Section eyebrows kept: My Journey, Career Timeline, AI Learning Log
+- Separators: / in toggle hints, | in footer
 - Chapter pills: `01/02/03` prefix, monochrome outline style
-- Scroll events: IntersectionObserver only
 - Beyond Work grid: 6-col asymmetric (not equal 3-col)
-- Bold: timeline bullet metrics only, not prose
+- Bold: timeline bullet metrics only
 
 ## Beyond Work grid layout
 ```
@@ -45,6 +43,6 @@ Row 3: Global Footprint map (span 6)
 Natural Polyglot card removed — languages folded into Lifelong Learner copy.
 
 ## Conventions
-- Commit directly to master for fixes; use feature branches for experiments
-- Always push after committing
+- Ask which branch to use before editing. Pushing to `main` updates the live site
+- The repo is public. Never add medical or other private data
 - No framework, no npm, no build — just edit index.html
