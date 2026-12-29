@@ -125,18 +125,20 @@ main { padding: 8rem 9% 4rem; }
   margin: 0.5rem auto 1.4rem;
   text-wrap: balance;
 }
-.store-badge {
+.store-button {
   display: inline-block;
-  padding: 0.4rem 0.95rem;
+  padding: 0.7rem 1.5rem;
   border-radius: 999px;
-  border: 1px solid var(--rule);
-  background: var(--navy-card);
-  color: var(--cream-muted);
-  font-size: var(--text-xs);
+  background: var(--gold);
+  color: var(--navy);
+  font-size: var(--text-sm);
   font-weight: 600;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  transition: var(--transition);
 }
+.store-button:hover { background: var(--gold-light); color: var(--navy); }
+.store-button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 .facts { margin-top: 0.8rem; font-size: var(--text-xs); color: var(--cream-muted); letter-spacing: 0.04em; }
 /* Hero "desktop": a wallpaper panel with a menu bar strip and the real menu dropping from it.
    The strip's colors are sampled from the real menu bar screenshot so the crop blends in. */
